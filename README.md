@@ -31,5 +31,7 @@
 | コスメモニターの会員・応募の管理 | [projects/cosme-monitor/](projects/cosme-monitor/) |
 | 出勤者の Slack 通知 | [projects/shift-slack-notify/](projects/shift-slack-notify/) |
 | LINE の領収書の自動発行 | [projects/line-receipt/](projects/line-receipt/) |
+| おたよりBOX | [projects/otayori/](projects/otayori/) |
+| STUDY LOG | [projects/study-log/](projects/study-log/) |
 
 画面の画像の名前・金額などは、テストのデータです。
