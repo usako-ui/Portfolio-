@@ -1,1184 +1,337 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Misako | GAS・業務自動化・Webアプリ開発のポートフォリオ。小規模事業者の課題解決に特化した業務効率化ツールを開発しています。">
-  <title>Misako | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    /* ============================================================
-       CSS Variables
-    ============================================================ */
-    :root {
-      --clr-bg:         #f7f8fc;
-      --clr-surface:    #ffffff;
-      --clr-border:     #e8eaf0;
-      --clr-text:       #1a1d2e;
-      --clr-muted:      #6b7080;
-      --clr-accent:     #4361ee;
-      --clr-accent-lt:  #eef1fd;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>作品目次｜Misako</title>
+    <meta name="description" content="業務の困りごとを、AIと自動化の仕組みで解決した制作例の目次です。" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <!-- 線のアイコン（ここで1回だけ描き、use で使い回す） -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-reservation" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18M9 15.5l2 2 4-4" /></symbol>
+      <symbol id="i-record" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7" /></symbol>
+      <symbol id="i-inquiry" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" /></symbol>
+      <symbol id="i-document" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M13 3l5 5M13 3v5h5" /><circle cx="16" cy="16" r="3" /><path d="M18.3 18.3 21 21" /></symbol>
+      <symbol id="i-notification" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4" /></symbol>
+      <symbol id="i-all" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z" /></symbol>
+    </svg>
 
-      /* カテゴリカラー */
-      --clr-automation: #4361ee;
-      --clr-automation-lt: #eef1fd;
-      --clr-web:        #0ea5e9;
-      --clr-web-lt:     #e0f5ff;
-      --clr-integration:#7c3aed;
-      --clr-integration-lt: #f3effe;
-      --clr-prototype:  #059669;
-      --clr-prototype-lt: #e6f7f2;
-      --clr-future:     #94a3b8;
-      --clr-future-lt:  #f1f5f9;
+    <div class="frame-top" aria-hidden="true"></div>
 
-      --radius-card: 16px;
-      --radius-tag:  6px;
-      --shadow-card: 0 2px 16px rgba(67,97,238,0.07);
-      --shadow-hover: 0 8px 32px rgba(67,97,238,0.14);
-      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* ============================================================
-       Reset & Base
-    ============================================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Noto Sans JP', sans-serif;
-      background: var(--clr-bg);
-      color: var(--clr-text);
-      line-height: 1.7;
-      min-height: 100vh;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-
-    /* ============================================================
-       Layout
-    ============================================================ */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ============================================================
-       Header / Hero
-    ============================================================ */
-    .site-header {
-      background: var(--clr-surface);
-      border-bottom: 1px solid var(--clr-border);
-      padding: 20px 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .site-header .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .site-logo {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--clr-accent);
-      letter-spacing: -0.02em;
-    }
-    .site-nav {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-    .site-nav a {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--clr-muted);
-      transition: color var(--transition);
-    }
-    .site-nav a:hover { color: var(--clr-accent); }
-
-    .hero {
-      padding: 72px 0 56px;
-      text-align: center;
-    }
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--clr-accent);
-      background: var(--clr-accent-lt);
-      padding: 4px 14px;
-      border-radius: 99px;
-      margin-bottom: 20px;
-    }
-    .hero-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      color: var(--clr-text);
-      margin-bottom: 16px;
-    }
-    .hero-title span { color: var(--clr-accent); }
-    .hero-subtitle {
-      font-size: 1rem;
-      color: var(--clr-muted);
-      max-width: 480px;
-      margin: 0 auto 36px;
-    }
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 40px;
-    }
-    .hero-badge {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--clr-muted);
-      background: var(--clr-surface);
-      border: 1px solid var(--clr-border);
-      padding: 6px 14px;
-      border-radius: 99px;
-    }
-    .hero-cta {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 12px 24px;
-      border-radius: 10px;
-      transition: all var(--transition);
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--clr-accent);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: #3451d1;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(67,97,238,0.3);
-    }
-    .btn-secondary {
-      background: var(--clr-surface);
-      color: var(--clr-text);
-      border: 1px solid var(--clr-border);
-    }
-    .btn-secondary:hover {
-      border-color: var(--clr-accent);
-      color: var(--clr-accent);
-      transform: translateY(-1px);
-    }
-
-    /* ============================================================
-       Filter Tabs
-    ============================================================ */
-    .filter-section {
-      padding: 0 0 32px;
-    }
-    .filter-section .container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-    .filter-label {
-      font-size: 0.8rem;
-      color: var(--clr-muted);
-      font-weight: 500;
-    }
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-    }
-    .filter-tab {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 8px 18px;
-      border-radius: 99px;
-      border: 1.5px solid var(--clr-border);
-      background: var(--clr-surface);
-      color: var(--clr-muted);
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-    .filter-tab:hover,
-    .filter-tab.active {
-      background: var(--clr-accent);
-      border-color: var(--clr-accent);
-      color: #fff;
-    }
-
-    /* ============================================================
-       Portfolio Grid
-    ============================================================ */
-    .portfolio-section { padding: 0 0 80px; }
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 24px;
-    }
-    .portfolio-card {
-      background: var(--clr-surface);
-      border: 1px solid var(--clr-border);
-      border-radius: var(--radius-card);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      box-shadow: var(--shadow-card);
-      transition: all var(--transition);
-    }
-    .portfolio-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
-      border-color: rgba(67,97,238,0.2);
-    }
-    .portfolio-card.hidden { display: none; }
-
-    /* Card Header */
-    .card-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-    .card-icon {
-      font-size: 2rem;
-      line-height: 1;
-      flex-shrink: 0;
-      width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--clr-bg);
-      border-radius: 12px;
-    }
-    .card-title-area {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-    .card-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--clr-text);
-    }
-    .card-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 3px 10px;
-      border-radius: 99px;
-      width: fit-content;
-    }
-
-    /* Badge variants */
-    .badge-automation {
-      background: var(--clr-automation-lt);
-      color: var(--clr-automation);
-    }
-    .badge-web {
-      background: var(--clr-web-lt);
-      color: var(--clr-web);
-    }
-    .badge-integration {
-      background: var(--clr-integration-lt);
-      color: var(--clr-integration);
-    }
-    .badge-prototype {
-      background: var(--clr-prototype-lt);
-      color: var(--clr-prototype);
-    }
-    .badge-future {
-      background: var(--clr-future-lt);
-      color: var(--clr-future);
-    }
-
-    /* Card Description */
-    .card-description {
-      font-size: 0.87rem;
-      color: var(--clr-muted);
-      line-height: 1.65;
-    }
-
-    /* Card Points */
-    .card-points {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .point-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--clr-text);
-      line-height: 1.55;
-    }
-    .point-icon {
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* Card Tech */
-    .card-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: auto;
-    }
-    .tech-tag {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--clr-muted);
-      background: var(--clr-bg);
-      border: 1px solid var(--clr-border);
-      padding: 4px 10px;
-      border-radius: var(--radius-tag);
-    }
-
-    /* Card Footer */
-    .card-footer {
-      display: flex;
-      gap: 10px;
-      padding-top: 4px;
-      border-top: 1px solid var(--clr-border);
-    }
-    .card-link {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 8px;
-      transition: all var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .card-link-primary {
-      background: var(--clr-accent);
-      color: #fff;
-      flex: 1;
-      justify-content: center;
-    }
-    .card-link-primary:hover {
-      background: #3451d1;
-    }
-    .card-link-secondary {
-      background: var(--clr-bg);
-      color: var(--clr-muted);
-      border: 1px solid var(--clr-border);
-    }
-    .card-link-secondary:hover {
-      color: var(--clr-accent);
-      border-color: var(--clr-accent);
-    }
-
-    /* ============================================================
-       About Section
-    ============================================================ */
-    .about-section {
-      background: var(--clr-surface);
-      border-top: 1px solid var(--clr-border);
-      border-bottom: 1px solid var(--clr-border);
-      padding: 64px 0;
-      margin-bottom: 64px;
-    }
-    .section-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--clr-text);
-      letter-spacing: -0.02em;
-      margin-bottom: 32px;
-    }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-    .about-text p {
-      font-size: 0.93rem;
-      color: var(--clr-muted);
-      margin-bottom: 14px;
-      line-height: 1.8;
-    }
-    .about-principles {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .principle-item {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      padding: 14px 16px;
-      background: var(--clr-bg);
-      border-radius: 10px;
-      border: 1px solid var(--clr-border);
-    }
-    .principle-num {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--clr-accent);
-      flex-shrink: 0;
-      min-width: 24px;
-    }
-    .principle-body strong {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-    .principle-body span {
-      font-size: 0.82rem;
-      color: var(--clr-muted);
-    }
-
-    /* ============================================================
-       Contact Section
-    ============================================================ */
-    .contact-section {
-      padding: 0 0 80px;
-    }
-    .contact-card {
-      background: linear-gradient(135deg, #4361ee 0%, #7c3aed 100%);
-      border-radius: 20px;
-      padding: 48px 40px;
-      text-align: center;
-      color: #fff;
-    }
-    .contact-card h2 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .contact-card p {
-      font-size: 0.93rem;
-      opacity: 0.85;
-      margin-bottom: 32px;
-      max-width: 400px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .contact-links {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 12px 22px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      border: 1.5px solid rgba(255,255,255,0.35);
-      transition: all var(--transition);
-    }
-    .contact-link:hover {
-      background: rgba(255,255,255,0.28);
-      transform: translateY(-2px);
-    }
-    .contact-link.line-btn {
-      background: #06C755;
-      border-color: #06C755;
-    }
-    .contact-link.line-btn:hover {
-      background: #05a847;
-    }
-    .price-table {
-      display: inline-grid;
-      grid-template-columns: auto auto;
-      gap: 6px 24px;
-      text-align: left;
-      margin-top: 8px;
-      font-size: 0.82rem;
-    }
-    .price-table .pt-label { opacity: 0.7; }
-    .price-table .pt-val { font-weight: 600; }
-
-    /* ============================================================
-       Footer
-    ============================================================ */
-    .site-footer {
-      background: var(--clr-text);
-      color: rgba(255,255,255,0.6);
-      text-align: center;
-      padding: 32px 24px;
-      font-size: 0.8rem;
-    }
-    .site-footer strong { color: #fff; }
-
-    /* ============================================================
-       Empty State
-    ============================================================ */
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 64px 24px;
-      color: var(--clr-muted);
-      font-size: 0.9rem;
-    }
-    .empty-state span { font-size: 2rem; display: block; margin-bottom: 12px; }
-
-    /* ============================================================
-       Responsive
-    ============================================================ */
-    @media (max-width: 680px) {
-      .site-nav { display: none; }
-      .hero { padding: 48px 0 40px; }
-      .about-grid { grid-template-columns: 1fr; gap: 32px; }
-      .contact-card { padding: 36px 24px; }
-      .portfolio-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ============================================================
-       Scroll fade-in animation
-    ============================================================ */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ============================================================
-       Header
-  ============================================================ -->
-  <header class="site-header">
-    <div class="container">
-      <div class="site-logo">Misako.dev</div>
-      <nav>
-        <ul class="site-nav">
-          <li><a href="#portfolio">ポートフォリオ</a></li>
-          <li><a href="#about">開発スタンス</a></li>
-          <li><a href="#contact">お問い合わせ</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ============================================================
-       Hero
-  ============================================================ -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-eyebrow">Portfolio</div>
-      <h1 class="hero-title">
-        「使われる」を<br>つくる<span>業務効率化</span>
-      </h1>
-      <p class="hero-subtitle">
-        小規模事業者の現場課題を起点に、GAS・Webアプリで実務に根ざした自動化ツールを開発しています。
-      </p>
-      <div class="hero-badges">
-        <span class="hero-badge">Google Apps Script</span>
-        <span class="hero-badge">JavaScript</span>
-        <span class="hero-badge">React（学習中）</span>
-        <span class="hero-badge">Excel VBA</span>
-        <span class="hero-badge">AI活用開発</span>
-      </div>
-      <div class="hero-cta">
-        <a href="https://lin.ee/LQKST5q" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          📩 LINEで相談する
-        </a>
-        <a href="#portfolio" class="btn btn-secondary">
-          📂 作品を見る
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       Filter Tabs
-  ============================================================ -->
-  <section class="filter-section" id="portfolio">
-    <div class="container">
-      <p class="filter-label">カテゴリで絞り込む</p>
-      <div class="filter-tabs">
-        <button class="filter-tab active" data-filter="all">すべて</button>
-        <button class="filter-tab" data-filter="automation">業務自動化</button>
-        <button class="filter-tab" data-filter="web">Web / UI</button>
-        <button class="filter-tab" data-filter="integration">外部連携</button>
-        <button class="filter-tab" data-filter="prototype">試作・検証</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       Portfolio Grid
-  ============================================================ -->
-  <section class="portfolio-section">
-    <div class="container">
-      <div class="portfolio-grid" id="portfolioGrid">
-
-        <!-- =====================================================
-          顧客管理＆請求書発行システム
-        ====================================================== -->
-        <div class="portfolio-card fade-in" data-category="automation">
-          <div class="card-header">
-            <div class="card-icon">📊</div>
-            <div class="card-title-area">
-              <h3 class="card-title">顧客管理＆請求書発行システム</h3>
-              <span class="card-badge badge-automation">業務自動化</span>
-            </div>
-          </div>
-          <p class="card-description">
-            顧客情報の管理から請求書の自動生成・PDF出力まで一括処理。個人・小規模事業者の経理業務を大幅に削減する統合管理ツールです。
-          </p>
-          <div class="card-points">
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>顧客情報・取引履歴をスプレッドシートで一元管理</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>請求書をGASで自動生成・PDFでGoogle Driveに保存</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>作業時間を約70〜80%削減（月次集計・請求業務）</span>
-            </div>
-          </div>
-          <div class="card-tech">
-            <span class="tech-tag">Google Apps Script</span>
-            <span class="tech-tag">Google スプレッドシート</span>
-            <span class="tech-tag">Gmail API</span>
-            <span class="tech-tag">Drive API</span>
-          </div>
-          <div class="card-footer">
-            <a href="https://usako-ui.github.io/Portfolio-/projects/GAS_顧客管理・請求書発行システム/"
-               class="card-link card-link-primary"
-               target="_blank" rel="noopener noreferrer">
-              📄 詳細を見る
-            </a>
-            <a href="https://usako-ui.github.io/Portfolio-/projects/GAS_顧客管理・請求書発行システム/"
-               class="card-link card-link-secondary"
-               target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <!-- =====================================================
-          Googleカレンダー自動日程調整
-        ====================================================== -->
-        <div class="portfolio-card fade-in" data-category="integration">
-          <div class="card-header">
-            <div class="card-icon">📅</div>
-            <div class="card-title-area">
-              <h3 class="card-title">Googleカレンダー自動日程調整</h3>
-              <span class="card-badge badge-integration">外部連携</span>
-            </div>
-          </div>
-          <p class="card-description">
-            Googleカレンダーの空き時間を自動検出し、候補日程をメールで送付。日程調整の往復連絡をゼロにする自動化ツールです。
-          </p>
-          <div class="card-points">
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>カレンダーの空き枠を自動検出して候補日を抽出</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>GmailでHTML形式の日程候補メールを自動送信</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>日程調整にかかる往復連絡を大幅に削減</span>
-            </div>
-          </div>
-          <div class="card-tech">
-            <span class="tech-tag">Google Apps Script</span>
-            <span class="tech-tag">Calendar API</span>
-            <span class="tech-tag">Gmail API</span>
-          </div>
-          <div class="card-footer">
-            <a href="https://usako-ui.github.io/Portfolio-/projects/GAS_Googleカレンダー自動日程調整システム/"
-               class="card-link card-link-primary"
-               target="_blank" rel="noopener noreferrer">
-              📄 詳細を見る
-            </a>
-            <a href="https://usako-ui.github.io/Portfolio-/projects/GAS_Googleカレンダー自動日程調整システム/"
-               class="card-link card-link-secondary"
-               target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <!-- =====================================================
-          くらしログ
-        ====================================================== -->
-        <div class="portfolio-card fade-in" data-category="web">
-          <div class="card-header">
-            <div class="card-icon">🏠</div>
-            <div class="card-title-area">
-              <h3 class="card-title">くらしログ</h3>
-              <span class="card-badge badge-web">Web / UI</span>
-            </div>
-          </div>
-          <p class="card-description">
-            30〜40代女性向けの家計・生活記録アプリ。Chart.jsでデータを可視化し、続けたくなるUIデザインにこだわった家計管理ツールです。
-          </p>
-          <div class="card-points">
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>収支・カテゴリ別の支出をグラフで直感的に可視化</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>スマートフォンでも使いやすいレスポンシブUI設計</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>30〜40代女性の生活リズムに合わせた入力フロー</span>
-            </div>
-          </div>
-          <div class="card-tech">
-            <span class="tech-tag">Google Apps Script</span>
-            <span class="tech-tag">Chart.js</span>
-            <span class="tech-tag">HTML/CSS</span>
-            <span class="tech-tag">JavaScript</span>
-          </div>
-          <div class="card-footer">
-            <a href="https://usako-ui.github.io/Portfolio-/projects/GAS_くらしログ/"
-               class="card-link card-link-primary"
-               target="_blank" rel="noopener noreferrer">
-              📄 詳細を見る
-            </a>
-            <a href="https://usako-ui.github.io/Portfolio-/projects/GAS_くらしログ/"
-               class="card-link card-link-secondary"
-               target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <!-- =====================================================
-          小規模飲食店向け在庫管理システム
-        ====================================================== -->
-        <div class="portfolio-card fade-in" data-category="web">
-          <div class="card-header">
-            <div class="card-icon">🍽️</div>
-            <div class="card-title-area">
-              <h3 class="card-title">小規模飲食店向け在庫管理システム</h3>
-              <span class="card-badge badge-web">Web / UI</span>
-            </div>
-          </div>
-          <p class="card-description">
-            React + Supabaseで構築した飲食店向けのリアルタイム在庫管理システム。現場の実務フローを徹底分析した使いやすい設計が特徴です。
-          </p>
-          <div class="card-points">
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>リアルタイムで在庫数を更新・複数端末から同時閲覧可能</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>発注アラート・在庫履歴で「気づいたら欠品」を防止</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>飲食店の実務フローに合わせたシンプルな操作設計</span>
-            </div>
-          </div>
-          <div class="card-tech">
-            <span class="tech-tag">React</span>
-            <span class="tech-tag">TypeScript</span>
-            <span class="tech-tag">Supabase</span>
-            <span class="tech-tag">PostgreSQL</span>
-          </div>
-          <div class="card-footer">
-            <a href="https://usako-ui.github.io/Portfolio-/projects/飲食店向け在庫管理システム/"
-               class="card-link card-link-primary"
-               target="_blank" rel="noopener noreferrer">
-              📄 詳細を見る
-            </a>
-            <a href="https://usako-ui.github.io/Portfolio-/projects/飲食店向け在庫管理システム/"
-               class="card-link card-link-secondary"
-               target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <!-- =====================================================
-          英単語テスト自動作成ツール
-        ====================================================== -->
-        <div class="portfolio-card fade-in" data-category="automation">
-          <div class="card-header">
-            <div class="card-icon">📚</div>
-            <div class="card-title-area">
-              <h3 class="card-title">英単語テスト自動作成ツール</h3>
-              <span class="card-badge badge-automation">業務自動化</span>
-            </div>
-          </div>
-          <p class="card-description">
-            学習塾の先生向けに、単語リストからテストを自動生成するExcel VBAツール。テスト作成時間を約90%削減します。
-          </p>
-          <div class="card-points">
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>単語リストを貼るだけで問題・答案用紙を自動生成</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>出題順のランダム化・難易度別の問題数設定に対応</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>テスト作成時間を30分→3分（約90%）削減</span>
-            </div>
-          </div>
-          <div class="card-tech">
-            <span class="tech-tag">Excel VBA</span>
-            <span class="tech-tag">Microsoft Excel</span>
-          </div>
-          <div class="card-footer">
-            <a href="https://usako-ui.github.io/Portfolio-/projects/VBA_English-vocabulary-test-generat/"
-               class="card-link card-link-primary"
-               target="_blank" rel="noopener noreferrer">
-              📄 詳細を見る
-            </a>
-            <a href="https://usako-ui.github.io/Portfolio-/projects/VBA_English-vocabulary-test-generat/"
-               class="card-link card-link-secondary"
-               target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <!-- =====================================================
-          ネイルサロン統合管理ツール
-        ====================================================== -->
-        <div class="portfolio-card fade-in" data-category="prototype">
-          <div class="card-header">
-            <div class="card-icon">💅</div>
-            <div class="card-title-area">
-              <h3 class="card-title">ネイルサロン統合管理ツール</h3>
-              <span class="card-badge badge-automation">業務自動化</span>
-            </div>
-          </div>
-          <p class="card-description">
-            SALON BOARDのCSVを貼り付けるだけで、スタッフ別実績・在庫・顧客データを自動集計する統合管理ツールです。
-          </p>
-          <div class="card-points">
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>スタッフ別実績（指名・自顧客・顧初）をCSV貼り付けで自動集計</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>フリガナ＋電話下4桁で顧客IDなしでもリピート率を正確に追跡</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>在庫ログから現在庫を自動計算し、発注アラートを自動表示</span>
-            </div>
-          </div>
-          <div class="card-tech">
-            <span class="tech-tag">Google Apps Script</span>
-            <span class="tech-tag">Google スプレッドシート</span>
-            <span class="tech-tag">JavaScript</span>
-            <span class="tech-tag">SALON BOARD CSV連携</span>
-          </div>
-          <div class="card-footer">
-            <a href="https://usako-ui.github.io/Portfolio-/projects/GAS_Salon-Board-Plus-management/"
-               class="card-link card-link-primary"
-               target="_blank" rel="noopener noreferrer">
-              📄 詳細を見る
-            </a>
-            <a href="https://usako-ui.github.io/Portfolio-/projects/GAS_Salon-Board-Plus-management/"
-               class="card-link card-link-secondary"
-               target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <!-- =====================================================
-          福祉施設向け予約・管理システム  ← グリッド内に移動
-        ====================================================== -->
-        <div class="portfolio-card fade-in" data-category="prototype">
-          <div class="card-header">
-            <div class="card-icon">🏥</div>
-            <div class="card-title-area">
-              <h3 class="card-title">福祉施設向け予約・管理システム</h3>
-              <span class="card-badge badge-prototype">試作検証</span>
-            </div>
-          </div>
-          <p class="card-description">
-            福祉施設の予約受付から承認・定員管理・来所打刻・送迎計画までをワンストップで管理。DBトリガーで定員超過を物理的に防止するWebシステムです。
-          </p>
-          <div class="card-points">
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>電話・紙の予約管理をデジタル化し、受付工数を大幅削減</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>PostgreSQLトリガーで定員超過を自動防止・二重登録ゼロを実現</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>Supabase Realtimeで来所打刻をリアルタイム反映・スタッフ間共有</span>
-            </div>
-          </div>
-          <div class="card-tech">
-            <span class="tech-tag">React 18</span>
-            <span class="tech-tag">TypeScript</span>
-            <span class="tech-tag">Supabase</span>
-            <span class="tech-tag">PostgreSQL</span>
-            <span class="tech-tag">Tailwind CSS</span>
-            <span class="tech-tag">Vite</span>
-          </div>
-          <div class="card-footer">
-            <a href="https://usako-ui.github.io/Portfolio-/projects/welfare-reservation-system/"
-               class="card-link card-link-primary"
-               target="_blank" rel="noopener noreferrer">
-              📄 詳細を見る
-            </a>
-            <a href="https://usako-ui.github.io/Portfolio-/projects/welfare-reservation-system/"
-               class="card-link card-link-secondary"
-               target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <!-- =====================================================
-          GAS 売上管理自動化システム  ← グリッド内に移動
-        ====================================================== -->
-        <div class="portfolio-card fade-in" data-category="automation">
-          <div class="card-header">
-            <div class="card-icon">📈</div>
-            <div class="card-title-area">
-              <h3 class="card-title">GAS 売上管理自動化システム</h3>
-              <span class="card-badge badge-automation">業務自動化</span>
-            </div>
-          </div>
-          <p class="card-description">
-            個人・小規模事業者向けに、売上入力〜日次・月次集計〜未入金アラートまでをGASで一括自動化。GAS WebアプリのダッシュボードUIも実装した統合管理ツールです。
-          </p>
-          <div class="card-points">
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>日次・月次集計をタイムトリガーで完全自動化（集計工数ほぼゼロ）</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>入金期日超過の未入金案件を毎日自動検出してGmailでアラート送信</span>
-            </div>
-            <div class="point-item">
-              <span class="point-icon">✅</span>
-              <span>GAS WebアプリでPC・スマホから売上入力・グラフ確認・設定変更が可能</span>
-            </div>
-          </div>
-          <div class="card-tech">
-            <span class="tech-tag">Google Apps Script</span>
-            <span class="tech-tag">Google スプレッドシート</span>
-            <span class="tech-tag">Gmail API</span>
-            <span class="tech-tag">Chart.js</span>
-          </div>
-          <div class="card-footer">
-            <a href="https://usako-ui.github.io/Portfolio-/projects/GAS_売上管理自動化システム/"
-               class="card-link card-link-primary"
-               target="_blank" rel="noopener noreferrer">
-              📄 詳細を見る
-            </a>
-            <a href="https://usako-ui.github.io/Portfolio-/projects/GAS_売上管理自動化システム/"
-               class="card-link card-link-secondary"
-               target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <!-- empty state（フィルターで全部消えた時） -->
-        <div class="empty-state" id="emptyState" style="display:none;">
-          <span>🔍</span>
-          該当するポートフォリオが見つかりません
-        </div>
-
-      </div><!-- /.portfolio-grid -->
-    </div>
-  </section>
-
-  <!-- ============================================================
-       About / 開発スタンス
-  ============================================================ -->
-  <section class="about-section" id="about">
-    <div class="container">
-      <h2 class="section-title">🎯 開発スタンス</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            前職は金融機関で顧客管理システムを日々利用していました。
-            「なぜこんなに手作業が多いのか」という現場の違和感が、業務効率化への関心の出発点です。
-          </p>
-          <p>
-            現在は個人事業主として活動しながら、GASを中心にAIツールを活用した開発を実践中。
-            技術よりも「使われるかどうか」を最優先に、小規模事業者の気持ちを理解した設計を心がけています。
-          </p>
-          <p>
-            「こんなこと相談していいのかな？」という段階からのご連絡を歓迎します。
-            課題の整理から一緒に始められます。
-          </p>
-        </div>
-        <div class="about-principles">
-          <div class="principle-item">
-            <div class="principle-num">01</div>
-            <div class="principle-body">
-              <strong>課題解決ファースト</strong>
-              <span>技術ありきではなく、現場の課題から考える</span>
-            </div>
-          </div>
-          <div class="principle-item">
-            <div class="principle-num">02</div>
-            <div class="principle-body">
-              <strong>実用性重視</strong>
-              <span>「完璧」より「使われる」システムをつくる</span>
-            </div>
-          </div>
-          <div class="principle-item">
-            <div class="principle-num">03</div>
-            <div class="principle-body">
-              <strong>AI活用</strong>
-              <span>AIと協力して効率的・継続的に開発する</span>
-            </div>
-          </div>
-          <div class="principle-item">
-            <div class="principle-num">04</div>
-            <div class="principle-body">
-              <strong>継続的改善</strong>
-              <span>「作って終わり」ではなく、育てていく</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       Contact
-  ============================================================ -->
-  <section class="contact-section" id="contact">
-    <div class="container">
-      <div class="contact-card">
-        <h2>お気軽にご相談ください</h2>
-        <p>
-          「こんなこと自動化できる？」「どこから始めればいい？」<br>
-          そんな段階からでも大歓迎です。
+    <header class="page-head">
+      <!-- 右上の葉の線画（ミントとサクラ） -->
+      <svg class="leaf-art" viewBox="0 0 220 150" aria-hidden="true">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4">
+          <path d="M218 6C176 22 140 52 112 96" stroke="#5eead4" />
+          <path d="M184 22c-4-12 2-22 14-24 2 12-4 21-14 24z" stroke="#5eead4" />
+          <path d="M166 36c-14-2-22-12-20-24 13 0 21 10 20 24z" stroke="#5eead4" />
+          <path d="M160 46c4-13 15-18 26-14-4 12-14 17-26 14z" stroke="#f9a8d4" />
+          <path d="M140 64c-14 0-24-8-24-20 13-2 23 6 24 20z" stroke="#5eead4" />
+          <path d="M136 74c6-12 18-15 28-9-6 11-17 14-28 9z" stroke="#f9a8d4" />
+          <path d="M122 88c-12 4-24-1-27-12 12-4 23 1 27 12z" stroke="#f9a8d4" />
+          <path d="M206 40C186 54 176 70 172 92" stroke="#f9a8d4" />
+          <path d="M190 60c-10-6-12-16-6-24 9 5 11 15 6 24z" stroke="#5eead4" />
+          <path d="M180 80c2-12 11-18 21-16-2 11-11 17-21 16z" stroke="#5eead4" />
+        </g>
+      </svg>
+      <button type="button" class="cat-toggle" aria-controls="cat-nav" aria-expanded="false">
+        <svg class="ic"><use href="#i-menu" /></svg>カテゴリ
+      </button>
+      <div class="page-head-inner">
+        <p class="owner">Misako｜AI Automation Engineer</p>
+        <h1>作品目次</h1>
+        <p class="lead">
+          業務の困りごとを、AIと自動化の仕組みで解決した制作例です。各作品には「〇〇を想定した制作」「〇〇の依頼で制作」「自分の業務で使用中」などの区分を付けています。
         </p>
-        <div class="contact-links">
-          <a href="https://lin.ee/LQKST5q" class="contact-link line-btn" target="_blank" rel="noopener noreferrer">
-            📩 公式LINEで相談する（推奨）
-          </a>
-          <a href="https://www.lancers.jp/profile/Mi1103" class="contact-link" target="_blank" rel="noopener noreferrer">
-            ランサーズ
-          </a>
-          <a href="https://crowdworks.jp/public/employees/6463085" class="contact-link" target="_blank" rel="noopener noreferrer">
-            クラウドワークス
-          </a>
-          <a href="https://coconala.com/users/5336527" class="contact-link" target="_blank" rel="noopener noreferrer">
-            ココナラ
-          </a>
-        </div>
-        <div class="price-table">
-          <span class="pt-label">スポット相談・小規模ツール</span>
-          <span class="pt-val">〜3万円〜</span>
-          <span class="pt-label">業務自動化ツール開発</span>
-          <span class="pt-val">3万〜10万円〜</span>
-          <span class="pt-label">統合管理システム構築</span>
-          <span class="pt-val">8万〜15万円〜</span>
-        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="layout">
+        <nav id="cat-nav" class="cat-nav" aria-label="カテゴリで絞り込む">
+          <p class="cat-nav-title">カテゴリ</p>
+          <ul>
+            <li><button type="button" data-filter="all" aria-pressed="true"><span class="ic-box"><svg class="ic"><use href="#i-all" /></svg></span>すべて<span class="count">22</span></button></li>
+            <li><button type="button" data-filter="reservation" aria-pressed="false"><span class="ic-box cat-reservation"><svg class="ic"><use href="#i-reservation" /></svg></span>予約・顧客の管理<span class="count">4</span></button></li>
+            <li><button type="button" data-filter="record" aria-pressed="false"><span class="ic-box cat-record"><svg class="ic"><use href="#i-record" /></svg></span>記録・集計<span class="count">6</span></button></li>
+            <li><button type="button" data-filter="inquiry" aria-pressed="false"><span class="ic-box cat-inquiry"><svg class="ic"><use href="#i-inquiry" /></svg></span>問い合わせ対応・AIチャット<span class="count">3</span></button></li>
+            <li><button type="button" data-filter="document" aria-pressed="false"><span class="ic-box cat-document"><svg class="ic"><use href="#i-document" /></svg></span>文書の検索・整理・資料づくり<span class="count">7</span></button></li>
+            <li><button type="button" data-filter="notification" aria-pressed="false"><span class="ic-box cat-notification"><svg class="ic"><use href="#i-notification" /></svg></span>通知・連携<span class="count">2</span></button></li>
+          </ul>
+          <label class="demo-only"><input type="checkbox" id="demo-only" />デモありだけ<span class="count">7</span></label>
+        </nav>
+
+        <main>
+          <p class="note">目次の画像は、実際の画面をもとにした簡略図です。</p>
+
+          <!-- 予約・顧客の管理 -->
+          <section class="cat-section cat-reservation" data-cat="reservation">
+            <div class="cat-head"><span class="ic-box"><svg class="ic"><use href="#i-reservation" /></svg></span><h2>予約・顧客の管理</h2><span class="count">4件</span></div>
+            <table class="works-table">
+              <thead><tr><th class="c-thumb">絵</th><th class="c-title">作品</th><th><span class="th-problem"><svg class="ic ic-drop" aria-hidden="true"><use href="#i-drop" /></svg>こんな困りごとに</span></th><th class="c-kubun">区分</th><th class="c-links">見る</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/customer-invoice.svg" alt="顧客の登録の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">顧客管理と<wbr />請求書の作成</span></td>
+                  <td class="c-problem">請求書のたびに、宛名や住所を探して写している</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">自分の業務で<wbr />使用中</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/customer-management-invoice-system-portfolio">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/calendar-booking.svg" alt="予約の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">Googleカレンダーと<wbr />連動した<wbr />日程調整</span></td>
+                  <td class="c-problem">日程のやり取りと、カレンダーへの登録が手間</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">知人の日程調整を<wbr />想定した制作</span><br /><span class="in-use">知人が使用中</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/GAS-google-calendar-auto-reservation">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/welfare-reservation.svg" alt="予約の申込の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">福祉施設の<wbr />予約・管理</span></td>
+                  <td class="c-problem">電話と台帳の予約で、定員の確認や記録に手間がかかる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">福祉施設を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/welfare-reservation/">詳しく見る</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/cosme-monitor.svg" alt="応募管理のシートの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">コスメモニターの<wbr />会員・応募の管理</span></td>
+                  <td class="c-problem">会員・案件・応募の表がばらばらで、審査の順番を決めにくい</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">化粧品モニター募集を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/cosme-monitor/">詳しく見る</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 記録・集計 -->
+          <section class="cat-section cat-record" data-cat="record">
+            <div class="cat-head"><span class="ic-box"><svg class="ic"><use href="#i-record" /></svg></span><h2>記録・集計</h2><span class="count">6件</span></div>
+            <table class="works-table">
+              <thead><tr><th class="c-thumb">絵</th><th class="c-title">作品</th><th><span class="th-problem"><svg class="ic ic-drop" aria-hidden="true"><use href="#i-drop" /></svg>こんな困りごとに</span></th><th class="c-kubun">区分</th><th class="c-links">見る</th></tr></thead>
+              <tbody>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/sales-dashboard-ai.svg" alt="売上のダッシュボードの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">売上の集計と AI 分析のダッシュボード</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">月次の売上の集計と、報告の文章づくりに時間がかかる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">アパレルECを<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://sales-dashboard-lp.vercel.app/">デモ</a><a href="https://github.com/usako-ui/apparel-sales-analytics-portfolio">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/nail-salon-report.svg" alt="スプレッドシートの実績表の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">ネイルサロンの<wbr />実績・在庫の集計</span></td>
+                  <td class="c-problem">実績の集計が手作業で、在庫の数もすぐ分からない</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">ネイルサロンを<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/nail-salon-report/">詳しく見る</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/restaurant-inventory.svg" alt="在庫管理のダッシュボードの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">飲食店の在庫管理</span></td>
+                  <td class="c-problem">何をどれだけ発注すればよいか、つかみにくい</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">小規模飲食店を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/inventory-management-portfolio">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/freelance-sales.svg" alt="売上管理のダッシュボードの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">売上の集計と<wbr />未入金のお知らせ</span></td>
+                  <td class="c-problem">未入金の案件に気づくのが遅れる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">フリーランスを<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/freelance-sales/">詳しく見る</a></td>
+                </tr>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/family-routine.svg" alt="今日のルーティンの画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">家族のルーティン管理</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">やることを毎日、子どもに声をかけて確かめている</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">子育て中の家庭を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://family-routine-app-demo.vercel.app/">デモ</a><a href="https://github.com/usako-ui/family-routine-app-demo">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb thumb-icon"><svg class="ic"><use href="#i-record" /></svg></span></td>
+                  <td class="c-title"><span class="work-name">STUDY LOG</span></td>
+                  <td class="c-problem">勉強時間の積み上がりが見えにくい</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">家族の依頼で<wbr />制作</span><br /><span class="in-use">家族が使用中</span></td>
+                  <td class="c-links"><a href="projects/study-log/">詳しく見る</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 問い合わせ対応・AIチャット -->
+          <section class="cat-section cat-inquiry" data-cat="inquiry">
+            <div class="cat-head"><span class="ic-box"><svg class="ic"><use href="#i-inquiry" /></svg></span><h2>問い合わせ対応・AIチャット</h2><span class="count">3件</span></div>
+            <table class="works-table">
+              <thead><tr><th class="c-thumb">絵</th><th class="c-title">作品</th><th><span class="th-problem"><svg class="ic ic-drop" aria-hidden="true"><use href="#i-drop" /></svg>こんな困りごとに</span></th><th class="c-kubun">区分</th><th class="c-links">見る</th></tr></thead>
+              <tbody>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/salon-line-ai.svg" alt="管理画面のホームの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">美容室の LINE 自動応答と管理画面</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">同じ問い合わせへの LINE の返事に追われる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">美容室を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://salon-line-bot-iota.vercel.app/">デモ</a><a href="projects/salon-line-ai/">詳しく見る</a></td>
+                </tr>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/ec-support-chatbot.svg" alt="お店のページとチャットの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">問い合わせ対応の<wbr />チャットボット</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">よくある問い合わせの返事に追われる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">ECを<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://cs-chatbot-portfolio.vercel.app/">デモ</a><a href="https://github.com/usako-ui/CS-chatbot-portfolio">GitHub</a></td>
+                </tr>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/inquiry-hub-ai.svg" alt="紹介ページの最初の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">問い合わせの集約と AI の分類・<wbr />クレームの通知</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">LINE とメールの問い合わせを見落とす</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">不動産管理会社を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://multichannel-notification-ai-dev.vercel.app/">デモ</a><a href="https://github.com/usako-ui/multichannel-notification-ai-portfolio">GitHub</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 文書の検索・整理・資料づくり -->
+          <section class="cat-section cat-document" data-cat="document">
+            <div class="cat-head"><span class="ic-box"><svg class="ic"><use href="#i-document" /></svg></span><h2>文書の検索・整理・資料づくり</h2><span class="count">7件</span></div>
+            <table class="works-table">
+              <thead><tr><th class="c-thumb">絵</th><th class="c-title">作品</th><th><span class="th-problem"><svg class="ic ic-drop" aria-hidden="true"><use href="#i-drop" /></svg>こんな困りごとに</span></th><th class="c-kubun">区分</th><th class="c-links">見る</th></tr></thead>
+              <tbody>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/internal-pdf-search.svg" alt="チャットの画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">社内の PDF をチャットで探せる AI</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">社内の規程や手順書が、すぐに見つからない</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">約50人の会社を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://rag-internal-document-search-portfo.vercel.app/">デモ</a><a href="https://github.com/usako-ui/rag-internal-document-search-portfolio">GitHub</a></td>
+                </tr>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/knowledge-search-slack.svg" alt="検索の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">社内文書の検索 AI と Slack ボット</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">必要な社内資料を探すのに手間がかかる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">コンサル会社を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://consulting-rag-knowledge-lp.vercel.app/">デモ</a><a href="https://github.com/usako-ui/consulting-rag-knowledge-system-portfolio">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/blog-ai-draft.svg" alt="記事づくりのダッシュボードの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">AI でブログ記事を作り WordPress に下書き保存するツール</span></td>
+                  <td class="c-problem">記事づくりに時間がかかり、更新が続かない</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">法人向けの集客担当を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/Blog-AI-Generator">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/vocab-test-excel.svg" alt="単語テストのシートの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">英単語テストの<wbr />自動作成</span></td>
+                  <td class="c-problem">単語テストを、毎回手で作っている</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">学習塾を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/vocab-test-excel/">詳しく見る</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/line-study-log.svg" alt="LINE のトーク画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">LINE の学習記録サポート</span></td>
+                  <td class="c-problem">勉強の内容を整理できず、あとで探せない</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">身近な人の学習を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/GAS-study-support-bot">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb thumb-icon"><svg class="ic"><use href="#i-document" /></svg></span></td>
+                  <td class="c-title"><span class="work-name">おたよりBOX</span></td>
+                  <td class="c-problem">増えたおたよりが、必要な時に見つからない</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">友人の依頼で<wbr />制作</span><br /><span class="in-use">友人が使用中</span></td>
+                  <td class="c-links"><a href="projects/otayori/">詳しく見る</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/ai-workflow.svg" alt="相談の登録の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">AI 業務整理アシスタント</span></td>
+                  <td class="c-problem">相談の整理から日報まで道具がばらばらで、流れが途切れる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">自分の業務で<wbr />使用中</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/ai-workflow-assistant">GitHub</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 通知・連携 -->
+          <section class="cat-section cat-notification" data-cat="notification">
+            <div class="cat-head"><span class="ic-box"><svg class="ic"><use href="#i-notification" /></svg></span><h2>通知・連携</h2><span class="count">2件</span></div>
+            <table class="works-table">
+              <thead><tr><th class="c-thumb">絵</th><th class="c-title">作品</th><th><span class="th-problem"><svg class="ic ic-drop" aria-hidden="true"><use href="#i-drop" /></svg>こんな困りごとに</span></th><th class="c-kubun">区分</th><th class="c-links">見る</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/shift-slack-notify.svg" alt="Slack のチャンネルの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">出勤者の Slack 通知</span></td>
+                  <td class="c-problem">今日の出勤者を毎朝確かめて伝えるのが手間</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">シフト制の職場を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/shift-slack-notify/">詳しく見る</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/line-receipt.svg" alt="LINE のトーク画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">LINE の領収書の自動発行</span></td>
+                  <td class="c-problem">頼まれるたびに、領収書を作って送るのが手間</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">個人店・教室を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/line-receipt/">詳しく見る</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </main>
       </div>
     </div>
-  </section>
 
-  <!-- ============================================================
-       Footer
-  ============================================================ -->
-  <footer class="site-footer">
-    <p><strong>Misako</strong> &nbsp;|&nbsp; GAS・業務自動化・Webアプリ開発 &nbsp;|&nbsp; 最終更新：2026年4月</p>
-  </footer>
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
 
-  <!-- ============================================================
-       JavaScript
-  ============================================================ -->
-  <script>
-    // ---- カテゴリフィルター ----
-    const tabs = document.querySelectorAll('.filter-tab');
-    const cards = document.querySelectorAll('.portfolio-card[data-category]');
-    const emptyState = document.getElementById('emptyState');
+    <script>
+      // カテゴリとデモありの絞り込み（JavaScript が動かない時は、すべての作品が表示される）
+      (function () {
+        var buttons = document.querySelectorAll('.cat-nav button[data-filter]');
+        var sections = document.querySelectorAll('.cat-section');
+        var demoOnly = document.getElementById('demo-only');
+        var nav = document.getElementById('cat-nav');
+        var toggle = document.querySelector('.cat-toggle');
+        var current = 'all';
 
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-
-        const filter = tab.dataset.filter;
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-          const match = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('hidden', !match);
-          if (match) visibleCount++;
-        });
-
-        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-      });
-    });
-
-    // ---- スクロールでフェードイン ----
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+        function apply() {
+          sections.forEach(function (section) {
+            var rows = section.querySelectorAll('tbody tr');
+            var visible = 0;
+            rows.forEach(function (row) {
+              var show = !demoOnly.checked || row.getAttribute('data-demo') === '1';
+              row.hidden = !show;
+              if (show) visible += 1;
+            });
+            var inCategory = current === 'all' || section.getAttribute('data-cat') === current;
+            section.hidden = !inCategory || visible === 0;
+          });
         }
-      });
-    }, { threshold: 0.1 });
 
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-  </script>
+        function closeMenu() {
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
 
-</body>
+        buttons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            current = button.getAttribute('data-filter');
+            buttons.forEach(function (b) {
+              b.setAttribute('aria-pressed', String(b === button));
+            });
+            apply();
+            closeMenu();
+          });
+        });
+        demoOnly.addEventListener('change', apply);
+
+        // スマホの「カテゴリ」メニュー
+        toggle.addEventListener('click', function () {
+          var open = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+      })();
+    </script>
+  </body>
 </html>
